@@ -1,0 +1,90 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Royal Pigeon Missive</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#dfe6f2;--paper:#fbfbff;--ink:#1b2233;--blue:#1f4fd8;--red:#e0393e;--flap:#f2f4fb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--desk:#10152a;--paper:#1c2340;--ink:#eef1ff;--flap:#242d52}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--desk);color:var(--ink);font-family:"Caveat",cursive;font-size:22px;display:flex;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:460px}
+.stripe{height:10px;background:repeating-linear-gradient(135deg,var(--red) 0 16px,var(--paper) 16px 28px,var(--blue) 28px 44px,var(--paper) 44px 56px)}
+.env{cursor:pointer;background:var(--flap);border-radius:6px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.12);text-align:center;border:0;width:100%;color:inherit;font:inherit;padding:0}
+.env .mid{padding:44px 20px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:26px;line-height:1.15}
+.env small{display:block;font-family:"Caveat",cursive;font-weight:500;font-size:20px;margin-top:10px;opacity:.75}
+.env:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.letter{display:none;background:var(--paper);border-radius:6px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.letter.open{display:block;animation:drop .6s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes drop{from{transform:translateY(-40px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+.body{padding:22px 24px 26px;line-height:1.35}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:28px;line-height:1.1;margin:0 0 14px}
+p{margin:0 0 14px}
+.l{opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
+.l.show{opacity:1;transform:none}
+.sig{text-align:right;font-weight:700}
+.acts{position:relative;height:130px;margin-top:6px}
+button.b{font:700 22px "Caveat",cursive;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer}
+button.yes{background:var(--blue);border-color:var(--blue);color:#fff;position:absolute;left:0;top:0}
+button.no{position:absolute;left:0;top:64px;transition:left .15s,top .15s}
+#end{display:none;text-align:center;font-weight:700;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.letter.open{animation:none}.l{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="stripe"></div>
+  <button class="env" id="env" aria-label="Open the letter">
+    <div class="mid">Royal pigeon post 🕊️<small>tap to open (at your own risk) 😏</small></div>
+  </button>
+  <article class="letter" id="letter" aria-live="polite">
+    <div class="body">
+      <h1 class="l">Dear Samry (Mbata) 😏</h1>
+      <p class="l">You asked for a letter delivered by pigeon, so here it is. It flew over hills and rooftops just for you. 🕊️</p>
+      <p class="l">You’re honestly a great person. Physics says the pull between two things should weaken with the square of the distance. Kabale to Kampala is about 400 km, and somehow nothing weakened. Physics can take it up with us. 😏</p>
+      <p class="l">Also, the pigeon was expensive, pecked my hand, and wants bread. You owe me. 🍞</p>
+      <p class="l">I may be going far, and I might even go off the grid for a while. Don’t miss me too much though. 😏 (Okay, you might miss me, or I might miss you.) Perhaps we’ll meet again. 🤞</p>
+      <p class="l">Consider this your official notice: you’re stuck with me, wherever I am. No refunds. 👑</p>
+      <p class="l">The missing goes both ways! 😎</p>
+      <p class="l sig">Yours, reluctantly,<br>Clive 😎</p>
+      <div class="acts l" id="acts">
+        <button class="b yes" id="yes">Accept this letter</button>
+        <button class="b no" id="no">Reject this letter</button>
+      </div>
+      <div id="end">Smart choice, Samry. Fries are on you. 🍟😏</div>
+    </div>
+  </article>
+  <div class="stripe" style="margin-top:14px"></div>
+</main>
+<script>
+var env=document.getElementById('env'),letter=document.getElementById('letter'),no=document.getElementById('no'),yes=document.getElementById('yes'),acts=document.getElementById('acts');
+env.addEventListener('click',function(){
+  env.style.display='none';letter.classList.add('open');
+  var ls=letter.querySelectorAll('.l'),t=700;
+  Array.prototype.forEach.call(ls,function(el){
+    setTimeout(function(){
+      el.classList.add('show');
+      if(el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'nearest'});
+    },t);
+    t+=1800+el.textContent.length*45;
+  });
+});
+function dodge(e){
+  if(e&&e.preventDefault)e.preventDefault();
+  var w=acts.clientWidth-no.offsetWidth,h=acts.clientHeight-no.offsetHeight;
+  no.style.left=Math.round(Math.random()*w)+'px';
+  no.style.top=Math.round(Math.random()*h)+'px';
+}
+no.addEventListener('mouseenter',dodge);
+no.addEventListener('touchstart',dodge,{passive:false});
+no.addEventListener('click',dodge);
+yes.addEventListener('click',function(){
+  acts.style.display='none';document.getElementById('end').style.display='block';
+});
+</script>
+</body>
+</html>
